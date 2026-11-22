@@ -1,0 +1,8 @@
+# cp Caddyfile.example Caddyfile して名前を直す。Caddyfile は版管理の外。
+{
+	email you@example.com
+}
+
+example.no32.tk {
+	respond "ok" 200
+}

@@ -1,0 +1,18 @@
+# 箱の前に立つ HTTPS の入口（Caddy ＋ WebDAV）。
+# network_mode: host にして、外からの 80/443 が箱の iptables の INPUT を素直に通るようにする
+# （Docker の公開ポートは DNAT のあと FORWARD を通り、INPUT のルールが効かない）。
+# 中から 127.0.0.1 の各サービス（couchdb など）にもそのまま届く。
+name: caddy
+
+services:
+  caddy:
+    build: .
+    image: caddy-docker:webdav
+    container_name: caddy
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      # 設定・証明書・鍵は版管理の外（.gitignore）。雛形は Caddyfile.example
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data:/data        # 証明書と秘密鍵。消すと取り直しになる
+      - ./config:/config
