@@ -8,7 +8,7 @@ example.no32.tk {
 }
 
 # 外のエージェント向けの MCP の入口に、nilkani06-wiki の vault/ を出す口を2つ足した形。
-# 後段は ~/opt/wiki-webdav-docker（127.0.0.1:10801 が WebDAV、10802 が Markdown を描く口）。
+# 後段は ~/opt/obsidian-vault-compose（127.0.0.1:10801 が WebDAV、10802 が Markdown を描く口）。
 # パスワードのハッシュは caddy hash-password で作る。平文は版管理の外に置く。
 nilkani06.no32.tk {
 	@wiki path /vault /vault/* /wiki /wiki/*

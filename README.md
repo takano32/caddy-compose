@@ -1,9 +1,9 @@
-# caddy-docker
+# caddy-compose
 
 箱の前に立つ HTTPS の入口。公式の Caddy に WebDAV（[mholt/caddy-webdav](https://github.com/mholt/caddy-webdav)）を xcaddy で足したイメージを、`network_mode: host` で動かす。
 
 ```sh
-cd ~/opt/caddy-docker
+cd ~/opt/caddy-compose
 cp Caddyfile.example Caddyfile    # 名前を直す。Caddyfile は版管理の外
 docker compose build              # Caddy を上げるときもこれで組み直す（webdav は公式の配布物に入っていない）
 docker compose up -d
@@ -20,7 +20,7 @@ docker compose exec -w /etc/caddy caddy caddy reload   # Caddyfile を直した�
   `cp Caddyfile config/x && docker compose exec caddy caddy reload --config /config/x --adapter caddyfile && rm config/x` で読ませる。
   コンテナを起こし直すと、そのときのファイルを見に行く。
 - `nilkani06.no32.tk` の `/vault`（WebDAV）と `/wiki`（Markdown を HTML で読む口）は、basic_auth を掛けて
-  後段の `~/opt/wiki-webdav-docker` へ渡す（形は `Caddyfile.example`）。
+  後段の `~/opt/obsidian-vault-compose` へ渡す（形は `Caddyfile.example`）。
 
 ## 確かめたこと（2026-11-22）
 
