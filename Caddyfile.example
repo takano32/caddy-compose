@@ -6,3 +6,30 @@
 example.no32.tk {
 	respond "ok" 200
 }
+
+# 外のエージェント向けの MCP の入口に、nilkani06-wiki の vault/ を出す口を2つ足した形。
+# 後段は ~/opt/wiki-webdav-docker（127.0.0.1:10801 が WebDAV、10802 が Markdown を描く口）。
+# パスワードのハッシュは caddy hash-password で作る。平文は版管理の外に置く。
+nilkani06.no32.tk {
+	@wiki path /vault /vault/* /wiki /wiki/*
+	basic_auth @wiki {
+		<user> <caddy hash-password の出力>
+	}
+	# /vault：WebDAV。パスはそのまま渡し、後段の webdav が prefix /vault を外す（PROPFIND の href と MOVE の Destination を食い違わせないため）
+	handle /vault/* {
+		reverse_proxy 127.0.0.1:10801
+	}
+	handle /vault {
+		redir * /vault/ 308
+	}
+	# /wiki：頭の /wiki を外して後段へ
+	handle_path /wiki/* {
+		reverse_proxy 127.0.0.1:10802
+	}
+	handle /wiki {
+		redir * /wiki/ 308
+	}
+	handle {
+		reverse_proxy 127.0.0.1:10301
+	}
+}
