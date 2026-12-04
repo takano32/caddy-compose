@@ -7,7 +7,7 @@ name: caddy
 services:
   caddy:
     build: .
-    image: caddy-webdav:local
+    image: caddy-compose:local
     container_name: caddy
     restart: unless-stopped
     network_mode: host
