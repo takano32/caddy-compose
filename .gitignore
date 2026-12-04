@@ -1,3 +1,4 @@
 Caddyfile
 data/
 config/
+Caddyfile.bak-*
